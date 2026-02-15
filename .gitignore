@@ -1,0 +1,54 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+ad_market
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SSL Certificates
+certs/
+*.pem
+*.key
+*.crt
+
+# Environment files
+.env
+.env.local
+
+# Database backups
+*.sql
+backup_*.sql
+
+# Docker volumes
+postgres_data/
+
+# User-generated content
+photos/
+
+
+.cursor/
+
+.github/
+
+bin/

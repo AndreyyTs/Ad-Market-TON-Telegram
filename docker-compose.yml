@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ad_market_postgres
+    restart: unless-stopped
+    ports:
+      - "6666:5432"  # 6666 на хосте -> 5432 в контейнере
+    environment:
+      POSTGRES_DB: ad_market
+      POSTGRES_USER: ad_market_user
+      POSTGRES_PASSWORD: qweasdzxc
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ad_market_user -d ad_market"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ad_market_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  ad_market_network:
+    driver: bridge
